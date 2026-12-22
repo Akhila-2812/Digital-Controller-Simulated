@@ -1,0 +1,17 @@
+DIGITAL CONTROLLER - VALIDATION EVIDENCE
+
+Tested input combinations (0/1):
+ENABLE START STOP FAULT | RUN ALARM READY | Expected interpretation
+1      1     0    0     | 1   0     1     | RUNNING
+0      1     0    0     | 0   0     0     | DISABLED
+1      1     1    0     | 0   0     0     | STOP overrides START
+1      1     0    1     | 0   1     0     | FAULT stops operation and raises alarm
+1      0     0    0     | 0   0     1     | READY, waiting for START
+1      0     1    1     | 0   1     0     | FAULT alarm remains active
+
+Automated checks:
+Run: python -m unittest -v
+The test file checks normal RUN, disabled operation, STOP priority, FAULT response,
+waiting/READY behavior, and rejection of invalid input values.
+
+Expected result: all six unit tests pass.
