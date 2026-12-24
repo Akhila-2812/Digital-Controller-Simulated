@@ -1,78 +1,71 @@
-# Digital Controller Simulation using Python
+# Digital Controller – Python and Verilog Simulation
 
 ## Project Overview
-This project demonstrates a basic digital controller using Python and Boolean logic. It simulates how control inputs determine system outputs under different operating conditions.
+This project demonstrates a Digital Controller using Python and Verilog HDL. It simulates how control inputs determine system outputs under different operating conditions.
 
-## Objectives
-- Understand digital control logic.
-- Implement Boolean expressions using Python.
-- Test different input combinations.
-- Validate the controller through automated testing.
+## Task 1 – Python Simulation
+- Implemented digital control logic using Python.
+- Tested different input combinations.
+- Created a truth table with 16 input combinations.
+- Verified functionality using automated test cases.
+
+## Task 2 – Verilog Simulation
+- Designed a digital controller using Verilog HDL.
+- Implemented RUN, ALARM and READY outputs.
+- Defined four controller status conditions.
+- Verified the design using a SystemVerilog testbench.
 
 ## Inputs
-- **ENABLE:** Enables the controller.
-- **START:** Requests system operation.
-- **STOP:** Stops system operation.
-- **FAULT:** Indicates a fault condition.
+- ENABLE
+- START
+- STOP
+- FAULT
 
 ## Outputs
-- **RUN:** Indicates whether the system is running.
-- **ALARM:** Indicates a fault condition.
-- **READY:** Indicates system readiness.
+- RUN
+- ALARM
+- READY
+- STATUS
 
-## Boolean Logic
+## Status Codes
 
-- RUN = ENABLE AND START AND NOT STOP AND NOT FAULT
-- ALARM = FAULT
-- READY = ENABLE AND NOT STOP AND NOT FAULT
-
-## Features
-- Interactive command-line simulation.
-- Fault and STOP condition handling.
-- Complete truth table with 16 input combinations.
-- Automated test cases.
-- Validation evidence.
+| Status | Meaning |
+|---|---|
+| 00 | DISABLED |
+| 01 | READY |
+| 10 | RUNNING |
+| 11 | FAULT |
 
 ## Technologies Used
 - Python
-- Boolean Logic
+- Verilog HDL
+- SystemVerilog
+- Icarus Verilog 12.0
+- EDA Playground
 - CSV
 
-## How to Run
-
-1. Install Python.
-2. Download or clone this repository.
-3. Open the project folder in a terminal.
-4. Run the simulation:
-
-```bash
-py digital_controller.py
-```
-
-5. Run automated tests:
-
-```bash
-py -m unittest -v
-```
-
-## Testing Results
-
-All 6 automated test cases passed successfully.
-
-The simulation was tested for normal operation, STOP, FAULT, DISABLED and invalid input conditions.
-
 ## Project Files
-- `digital_controller.py` – Main simulation program.
-- `test_digital_controller.py` – Automated tests.
-- `logic_specification.md` – Logic assumptions and design.
-- `truth_table.csv` – All 16 input combinations.
-- `validation_evidence.txt` – Validation details.
-- `actual_test_run.txt` – Test execution evidence.
+
+### Python
+- `digital_controller.py`
+- `test_digital_controller.py`
+- `logic_specification.md`
+- `truth_table.csv`
+- `actual_test_run.txt`
+
+### Verilog
+- `digital_controller.v`
+- `testbench.sv`
+- `assumptions_and_decisions.md`
+- `validation_evidence.txt`
+
+## Validation Results
+- Python automated tests passed.
+- Verilog simulation completed successfully.
+- Four Verilog test scenarios were verified.
 
 ## Limitations
-This is an educational software simulation only. It is not connected to physical hardware and is not intended for real-world safety control.
+This is an educational simulation project. No physical hardware implementation is included. The Verilog controller uses combinational logic and does not store previous states.
 
-## Author
-Akhila-2812
-
-**Project:** Digital Controller Simulation
+## Conclusion
+This project demonstrates basic digital logic design, Python programming, Verilog HDL implementation and simulation-based verification.
