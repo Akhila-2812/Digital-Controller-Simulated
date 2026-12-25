@@ -1,0 +1,70 @@
+
+DIGITAL CONTROLLER - TIMING VALIDATION
+=======================================
+
+Project: Digital Controller (Simulated)
+
+Simulation Tool: EDA Playground
+Simulator: Icarus Verilog 12.0
+
+TOTAL TEST SCENARIOS: 5
+
+1. RUNNING CONDITION
+Time: 10 ns
+RUN: 1
+ALARM: 0
+READY: 0
+STATUS: 10
+Result: PASS
+
+2. STOPPED CONDITION
+Time: 20 ns
+RUN: 0
+ALARM: 0
+READY: 0
+STATUS: 01
+Result: PASS
+
+3. FAULT CONDITION
+Time: 30 ns
+RUN: 0
+ALARM: 1
+READY: 0
+STATUS: 11
+Result: PASS
+
+4. DISABLED CONDITION
+Time: 40 ns
+RUN: 0
+ALARM: 0
+READY: 0
+STATUS: 00
+Result: PASS
+
+5. READY CONDITION
+Time: 50 ns
+RUN: 0
+ALARM: 0
+READY: 1
+STATUS: 01
+Result: PASS
+
+TIMING SUMMARY
+--------------
+Observation Interval: 10 ns
+Simulation Completion Time: 50 ns
+
+VALIDATION STATUS: PASSED
+
+LIMITATIONS
+-----------
+1. Simulation only; no physical hardware tested.
+2. Actual propagation delays were not measured.
+3. No clock-based timing analysis was performed.
+4. Five operating scenarios were verified.
+
+CONCLUSION
+----------
+All five test scenarios produced the expected outputs.
+The simulation completed successfully at 50 ns.
+=======================================
